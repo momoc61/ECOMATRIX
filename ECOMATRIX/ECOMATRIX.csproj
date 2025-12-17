@@ -1,0 +1,466 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{29B1EDA7-FE20-4969-97F6-417C096BC413}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ECOMATRIX</RootNamespace>
+    <AssemblyName>ECOMATRIX</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BCrypt.Net-Next, Version=4.0.3.0, Culture=neutral, PublicKeyToken=1e11be04b6288443, processorArchitecture=MSIL">
+      <HintPath>..\packages\BCrypt.Net-Next.4.0.3\lib\net472\BCrypt.Net-Next.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.6.2\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Protobuf, Version=3.32.0.0, Culture=neutral, PublicKeyToken=a7d26565bac4d604, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Protobuf.3.32.0\lib\net45\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.4, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.4\lib\net461\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Compression.LZ4.1.3.8\lib\net462\K4os.Compression.LZ4.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4.Streams, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Compression.LZ4.Streams.1.3.8\lib\net462\K4os.Compression.LZ4.Streams.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Hash.xxHash, Version=1.0.8.0, Culture=neutral, PublicKeyToken=32cd54395057cec3, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Hash.xxHash.1.0.8\lib\net462\K4os.Hash.xxHash.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=5.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.5.0.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.14.0.314.76\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data, Version=9.5.0.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <HintPath>..\packages\MySql.Data.9.5.0\lib\net462\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.ConfigurationManager, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Configuration.ConfigurationManager.8.0.0\lib\net462\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO.Pipelines, Version=5.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.5.0.2\lib\net461\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="ZstdSharp, Version=0.8.6.0, Culture=neutral, PublicKeyToken=8d151af33a4ad5cf, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZstdSharp.Port.0.8.6\lib\net462\ZstdSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Admin\AdminOnayKuyrugu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\AdminOnayKuyrugu.Designer.cs">
+      <DependentUpon>AdminOnayKuyrugu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\AdminRaporlama.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\AdminRaporlama.Designer.cs">
+      <DependentUpon>AdminRaporlama.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\AdminDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\AdminDashboard.Designer.cs">
+      <DependentUpon>AdminDashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\AtıkVerileri.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\AtıkVerileri.Designer.cs">
+      <DependentUpon>AtıkVerileri.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Bildirimler.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\Bildirimler.Designer.cs">
+      <DependentUpon>Bildirimler.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\YesilSkorKarti.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\YesilSkorKarti.Designer.cs">
+      <DependentUpon>YesilSkorKarti.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ComboItem.cs" />
+    <Compile Include="Design\BildirimStylingService.cs" />
+    <Compile Include="Design\FormStylingService.cs" />
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciBildirimler.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciBildirimler.Designer.cs">
+      <DependentUpon>KullaniciBildirimler.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciDestek.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciDestek.Designer.cs">
+      <DependentUpon>KullaniciDestek.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GirisSayfasi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GirisSayfasi.Designer.cs">
+      <DependentUpon>GirisSayfasi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kullanici\Hakkimizda.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Kullanici\Hakkimizda.Designer.cs">
+      <DependentUpon>Hakkimizda.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Emisyonlar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\Emisyonlar.Designer.cs">
+      <DependentUpon>Emisyonlar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciAtikVerileri.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciAtikVerileri.Designer.cs">
+      <DependentUpon>KullaniciAtikVerileri.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciDashboard.Designer.cs">
+      <DependentUpon>KullaniciDashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciEmisyonlar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciEmisyonlar.Designer.cs">
+      <DependentUpon>KullaniciEmisyonlar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciKullaniciProfilDuzenleme.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciKullaniciProfilDuzenleme.Designer.cs">
+      <DependentUpon>KullaniciKullaniciProfilDuzenleme.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciKullaniciProfili.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciKullaniciProfili.Designer.cs">
+      <DependentUpon>KullaniciKullaniciProfili.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\KullaniciListesi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\KullaniciListesi.Designer.cs">
+      <DependentUpon>KullaniciListesi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\KullaniciProfil.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\KullaniciProfil.Designer.cs">
+      <DependentUpon>KullaniciProfil.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\KullaniciProfilDuzenleme.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\KullaniciProfilDuzenleme.Designer.cs">
+      <DependentUpon>KullaniciProfilDuzenleme.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciTuketimVerileri.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciTuketimVerileri.Designer.cs">
+      <DependentUpon>KullaniciTuketimVerileri.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciMakineVeriGiris.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Kullanici\KullaniciMakineVeriGiris.Designer.cs">
+      <DependentUpon>KullaniciMakineVeriGiris.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\LogKayitlari.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\LogKayitlari.Designer.cs">
+      <DependentUpon>LogKayitlari.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\AdminMakineVerileri.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\AdminMakineVerileri.Designer.cs">
+      <DependentUpon>AdminMakineVerileri.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\MakineZimmetleme.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\MakineZimmetleme.Designer.cs">
+      <DependentUpon>MakineZimmetleme.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Admin\TedarkiciYonetim.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\TedarkiciYonetim.Designer.cs">
+      <DependentUpon>TedarkiciYonetim.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\TuketimVerileri.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\TuketimVerileri.Designer.cs">
+      <DependentUpon>TuketimVerileri.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kullanici\YeniKullaniciAtıkVerileri.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Kullanici\YeniKullaniciAtıkVerileri.Designer.cs">
+      <DependentUpon>YeniKullaniciAtıkVerileri.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kullanici\YeniKullaniciEmisyonlar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Kullanici\YeniKullaniciEmisyonlar.Designer.cs">
+      <DependentUpon>YeniKullaniciEmisyonlar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\YeniKullaniciListesi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\YeniKullaniciListesi.Designer.cs">
+      <DependentUpon>YeniKullaniciListesi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kullanici\YeniKullaniciTüketimVerileri.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Kullanici\YeniKullaniciTüketimVerileri.Designer.cs">
+      <DependentUpon>YeniKullaniciTüketimVerileri.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\YeniMakineZimmetleme.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\YeniMakineZimmetleme.Designer.cs">
+      <DependentUpon>YeniMakineZimmetleme.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\YeniTedarikciYonetim.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\YeniTedarikciYonetim.Designer.cs">
+      <DependentUpon>YeniTedarikciYonetim.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Session.cs" />
+    <Compile Include="SqlServerTypes\Loader.cs" />
+    <EmbeddedResource Include="Admin\AdminOnayKuyrugu.resx">
+      <DependentUpon>AdminOnayKuyrugu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\AdminRaporlama.resx">
+      <DependentUpon>AdminRaporlama.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\AdminDashboard.resx">
+      <DependentUpon>AdminDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\AtıkVerileri.resx">
+      <DependentUpon>AtıkVerileri.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\Bildirimler.resx">
+      <DependentUpon>Bildirimler.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\YesilSkorKarti.resx">
+      <DependentUpon>YesilSkorKarti.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kullanici\KullaniciBildirimler.resx">
+      <DependentUpon>KullaniciBildirimler.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kullanici\KullaniciDestek.resx">
+      <DependentUpon>KullaniciDestek.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GirisSayfasi.resx">
+      <DependentUpon>GirisSayfasi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kullanici\Hakkimizda.resx">
+      <DependentUpon>Hakkimizda.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\Emisyonlar.resx">
+      <DependentUpon>Emisyonlar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kullanici\KullaniciAtikVerileri.resx">
+      <DependentUpon>KullaniciAtikVerileri.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kullanici\KullaniciDashboard.resx">
+      <DependentUpon>KullaniciDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kullanici\KullaniciEmisyonlar.resx">
+      <DependentUpon>KullaniciEmisyonlar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kullanici\KullaniciKullaniciProfilDuzenleme.resx">
+      <DependentUpon>KullaniciKullaniciProfilDuzenleme.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kullanici\KullaniciKullaniciProfili.resx">
+      <DependentUpon>KullaniciKullaniciProfili.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\KullaniciListesi.resx">
+      <DependentUpon>KullaniciListesi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\KullaniciProfil.resx">
+      <DependentUpon>KullaniciProfil.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\KullaniciProfilDuzenleme.resx">
+      <DependentUpon>KullaniciProfilDuzenleme.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kullanici\KullaniciTuketimVerileri.resx">
+      <DependentUpon>KullaniciTuketimVerileri.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kullanici\KullaniciMakineVeriGiris.resx">
+      <DependentUpon>KullaniciMakineVeriGiris.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\LogKayitlari.resx">
+      <DependentUpon>LogKayitlari.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\AdminMakineVerileri.resx">
+      <DependentUpon>AdminMakineVerileri.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\MakineZimmetleme.resx">
+      <DependentUpon>MakineZimmetleme.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Admin\TedarkiciYonetim.resx">
+      <DependentUpon>TedarkiciYonetim.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\TuketimVerileri.resx">
+      <DependentUpon>TuketimVerileri.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kullanici\YeniKullaniciAtıkVerileri.resx">
+      <DependentUpon>YeniKullaniciAtıkVerileri.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kullanici\YeniKullaniciEmisyonlar.resx">
+      <DependentUpon>YeniKullaniciEmisyonlar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\YeniKullaniciListesi.resx">
+      <DependentUpon>YeniKullaniciListesi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Kullanici\YeniKullaniciTüketimVerileri.resx">
+      <DependentUpon>YeniKullaniciTüketimVerileri.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\YeniMakineZimmetleme.resx">
+      <DependentUpon>YeniMakineZimmetleme.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\YeniTedarikciYonetim.resx">
+      <DependentUpon>YeniTedarikciYonetim.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="SqlServerTypes\readme.htm" />
+    <Content Include="SqlServerTypes\x64\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
